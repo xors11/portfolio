@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #0e0e0e;
+    --panel: #161616;
+    --ink: #f4f1ea;
+    --muted: #b5b2aa;
+    --line: #2a2a2a;
+    --accent: #ff6b35;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff6b35;
+    outline-offset: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0e0e0e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff6b35;
+  }
+}
+
+@layer utilities {
+  /* Faint 4% film grain overlay (isolated GPU layer prevents scroll flicker) */
+  .film-grain {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    opacity: 0.04;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
+  /* Animated underline that draws left to right */
+  .u-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .u-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1px;
+    background-color: #ff6b35;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .u-link:hover::after,
+  .u-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Outlined oversized poster numeral */
+  .outline-num {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.16);
+  }
+
+  /* Consistent section vertical padding: 12-16vh */
+  .sec-pad {
+    padding-top: clamp(4.5rem, 13vh, 9rem);
+    padding-bottom: clamp(4.5rem, 13vh, 9rem);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle dark frosted-glass button — clearly clickable without overpowering type */
+  .btn-glass {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.58rem 1.05rem;
+    background-color: rgba(244, 241, 234, 0.06);
+    border: 1px solid rgba(244, 241, 234, 0.22);
+    border-radius: 6px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #f4f1ea;
+    transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-glass:hover,
+  .btn-glass:focus-visible {
+    background-color: rgba(255, 107, 53, 0.12);
+    border-color: rgba(255, 107, 53, 0.65);
+    color: #f4f1ea;
+  }
+
+  /* Slow marquee track (animated via GSAP ticker for scroll velocity) */
+  .mask-pad {
+    padding-top: 0.08em;
+    padding-bottom: 0.18em; /* Generous room for descenders g, y, p */
+  }
+
+  /* CSS-only "View" cursor label for photography essay */
+  .photo-view-cursor {
+    cursor: pointer;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .photo-view-cursor:hover {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='30' viewBox='0 0 64 30'%3E%3Crect x='1' y='1' width='62' height='28' rx='14' fill='%230E0E0E' stroke='%23F4F1EA' stroke-width='1'/%3E%3Ctext x='32' y='19' text-anchor='middle' font-family='JetBrains Mono, monospace' font-size='10' fill='%23F4F1EA' letter-spacing='1'%3EVIEW%3C/text%3E%3C/svg%3E") 32 15, pointer;
+    }
+  }
+
+  /* Lightbox fade + short scale from 0.97 */
+  @keyframes lightboxFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes lightboxScale {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  .lightbox-fade {
+    animation: lightboxFade 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .lightbox-scale {
+    animation: lightboxScale 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@media (max-width: 767px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

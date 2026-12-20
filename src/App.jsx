@@ -1,0 +1,67 @@
+import { useCallback, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLenis } from './hooks/useLenis';
+import { useActiveSection } from './hooks/useActiveSection';
+import { IntroLoader } from './components/IntroLoader';
+import { ScrollProgress } from './components/ScrollProgress';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { About } from './components/About';
+import { Work } from './components/Work';
+import { Milestones } from './components/Milestones';
+import { Experience } from './components/Experience';
+import { Toolkit } from './components/Toolkit';
+import { Contact } from './components/Contact';
+import { Footer } from './components/Footer';
+
+const SECTIONS = ['hero', 'about', 'work', 'milestones', 'experience', 'toolkit', 'contact'];
+
+export default function App() {
+  const { scrollTo } = useLenis();
+  const [introDone, setIntroDone] = useState(false);
+  const activeRaw = useActiveSection(SECTIONS);
+  const activeSection = activeRaw === 'hero' ? '' : activeRaw === 'toolkit' ? 'experience' : activeRaw;
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true);
+    requestAnimationFrame(() => ScrollTrigger.refresh());
+  }, []);
+
+  const handleNavigate = useCallback(
+    (id) => {
+      if (id === 'hero') {
+        scrollTo(0);
+      } else {
+        scrollTo(`#${id}`);
+      }
+    },
+    [scrollTo]
+  );
+
+  return (
+    <div className="relative min-h-screen bg-bg text-ink">
+      {/* Faint 4% SVG film grain */}
+      <div aria-hidden="true" className="film-grain" />
+
+      {/* 2px orange scroll progress bar */}
+      <ScrollProgress />
+
+      {/* 1.8s intro counter 000 -> 100 wipe */}
+      <IntroLoader onComplete={handleIntroComplete} />
+
+      <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+
+      <main>
+        <Hero ready={introDone} onExploreWork={() => handleNavigate('work')} />
+        <About />
+        <Work />
+        <Milestones />
+        <Experience />
+        <Toolkit />
+        <Contact />
+      </main>
+
+      <Footer onTop={() => scrollTo(0)} />
+    </div>
+  );
+}
