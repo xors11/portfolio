@@ -58,22 +58,7 @@
   }
 }
 
-@layer utilities {
-  /* Faint 4% film grain overlay (isolated GPU layer prevents scroll flicker) */
-  .film-grain {
-    pointer-events: none;
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    opacity: 0.04;
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    will-change: transform;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 180px 180px;
-  }
-
+@layer components {
   /* Animated underline that draws left to right (hover devices only) */
   .u-link {
     position: relative;
@@ -99,22 +84,6 @@
   }
   .u-link:focus-visible::after {
     transform: scaleX(1);
-  }
-
-  /* Outlined oversized poster numeral */
-  .outline-num {
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.16);
-  }
-
-  /* Consistent section vertical padding: 80-96px mobile, 12-16vh desktop */
-  .sec-pad {
-    padding-top: clamp(5rem, 12vh, 9rem);
-    padding-bottom: clamp(5rem, 12vh, 9rem);
-  }
-
-  .tnum {
-    font-variant-numeric: tabular-nums;
   }
 
   /* Subtle dark frosted-glass button — clearly clickable without overpowering type */
@@ -149,6 +118,39 @@
     background-color: rgba(255, 107, 53, 0.12);
     border-color: rgba(255, 107, 53, 0.65);
     color: #f4f1ea;
+  }
+}
+
+@layer utilities {
+  /* Faint 4% film grain overlay (isolated GPU layer prevents scroll flicker) */
+  .film-grain {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    opacity: 0.04;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
+  /* Outlined oversized poster numeral */
+  .outline-num {
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.16);
+  }
+
+  /* Consistent section vertical padding: 80-96px mobile, 12-16vh desktop */
+  .sec-pad {
+    padding-top: clamp(5rem, 12vh, 9rem);
+    padding-bottom: clamp(5rem, 12vh, 9rem);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
   }
 
   /* Slow marquee track (animated via GSAP ticker for scroll velocity) */
