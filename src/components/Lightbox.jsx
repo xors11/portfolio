@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 export function Lightbox({ items, activeIndex, onClose, onChangeIndex, returnFocusRef }) {
   const closeBtnRef = useRef(null);
   const dialogRef = useRef(null);
+  const touchStartX = useRef(null);
   const isOpen = activeIndex !== null && items[activeIndex] !== undefined;
   const active = isOpen ? items[activeIndex] : null;
   const hasMultiple = items.length > 1;
@@ -64,6 +65,23 @@ export function Lightbox({ items, activeIndex, onClose, onChangeIndex, returnFoc
   const captionLine =
     active.result || active.prize || active.eventLabel || active.captionLabel || '';
 
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (!hasMultiple || touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const dx = endX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) < 48) return;
+    if (dx < 0) {
+      onChangeIndex((activeIndex + 1) % items.length);
+    } else {
+      onChangeIndex((activeIndex - 1 + items.length) % items.length);
+    }
+  };
+
   return (
     <div
       ref={dialogRef}
@@ -71,7 +89,11 @@ export function Lightbox({ items, activeIndex, onClose, onChangeIndex, returnFoc
       aria-modal="true"
       aria-label={active.title}
       onClick={onClose}
-      className="lightbox-fade fixed inset-0 z-[110] flex flex-col justify-between bg-bg/96 p-5 md:p-10"
+      style={{
+        paddingTop: 'calc(1.25rem + env(safe-area-inset-top))',
+        paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))',
+      }}
+      className="lightbox-fade fixed inset-0 z-[110] flex flex-col justify-between bg-bg/96 px-5 md:p-10"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -86,14 +108,16 @@ export function Lightbox({ items, activeIndex, onClose, onChangeIndex, returnFoc
           ref={closeBtnRef}
           type="button"
           onClick={onClose}
-          className="u-link text-ink transition-colors hover:text-accent"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-end text-ink transition-colors hover:text-accent"
         >
-          Close [Esc]
+          Close ✕
         </button>
       </div>
 
       <div
         onClick={(e) => e.stopPropagation()}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
         className="relative my-4 flex flex-1 items-center justify-center overflow-hidden"
       >
         {hasMultiple && (
@@ -101,7 +125,7 @@ export function Lightbox({ items, activeIndex, onClose, onChangeIndex, returnFoc
             type="button"
             onClick={() => onChangeIndex((activeIndex - 1 + items.length) % items.length)}
             aria-label="Previous photograph"
-            className="absolute left-0 z-10 px-3 py-4 font-display text-3xl text-muted transition-colors hover:text-accent md:left-2"
+            className="absolute left-0 z-10 hidden min-h-[44px] min-w-[44px] items-center justify-center font-display text-3xl text-muted transition-colors hover:text-accent md:left-2 md:inline-flex"
           >
             ←
           </button>
@@ -113,7 +137,7 @@ export function Lightbox({ items, activeIndex, onClose, onChangeIndex, returnFoc
           alt={active.alt}
           width={active.width}
           height={active.height}
-          className="lightbox-scale max-h-[72vh] max-w-[92vw] object-contain md:max-w-[84vw]"
+          className="lightbox-scale max-h-[68vh] max-w-[92vw] object-contain md:max-h-[72vh] md:max-w-[84vw]"
         />
 
         {hasMultiple && (
@@ -121,7 +145,7 @@ export function Lightbox({ items, activeIndex, onClose, onChangeIndex, returnFoc
             type="button"
             onClick={() => onChangeIndex((activeIndex + 1) % items.length)}
             aria-label="Next photograph"
-            className="absolute right-0 z-10 px-3 py-4 font-display text-3xl text-muted transition-colors hover:text-accent md:right-2"
+            className="absolute right-0 z-10 hidden min-h-[44px] min-w-[44px] items-center justify-center font-display text-3xl text-muted transition-colors hover:text-accent md:right-2 md:inline-flex"
           >
             →
           </button>
@@ -142,6 +166,11 @@ export function Lightbox({ items, activeIndex, onClose, onChangeIndex, returnFoc
         </div>
         {captionLine && (
           <span className="shrink-0 font-mono text-xs text-accent">{captionLine}</span>
+        )}
+        {hasMultiple && (
+          <span className="mt-2 font-mono text-xs text-muted md:hidden">
+            Swipe left / right to browse
+          </span>
         )}
       </div>
     </div>

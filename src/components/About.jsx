@@ -91,7 +91,7 @@ export function About() {
         {/* Large scrubbed paragraph */}
         <p
           ref={paraRef}
-          className="max-w-[34ch] font-display text-statement font-medium text-ink md:max-w-[38ch]"
+          className="max-w-[34ch] font-display text-[1.125rem] font-medium leading-[1.6] text-ink md:max-w-[38ch] md:text-statement md:leading-[1.35]"
         >
           {words.map((word, idx) => (
             <span key={`${word}-${idx}`} data-word className="inline-block mr-[0.28em]">

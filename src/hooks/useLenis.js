@@ -15,13 +15,14 @@ export function useLenis() {
   useEffect(() => {
     const mm = gsap.matchMedia();
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // Desktop wheel smoothing only; native touch scrolling on phones/tablets
+    mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
       const lenis = new Lenis({
         duration: 1.15,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: 'vertical',
         smoothWheel: true,
-        touchMultiplier: 1.4,
+        syncTouch: false,
       });
 
       lenisRef.current = lenis;

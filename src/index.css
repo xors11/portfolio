@@ -74,7 +74,7 @@
     background-size: 180px 180px;
   }
 
-  /* Animated underline that draws left to right */
+  /* Animated underline that draws left to right (hover devices only) */
   .u-link {
     position: relative;
     display: inline-flex;
@@ -92,7 +92,11 @@
     transform-origin: left;
     transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .u-link:hover::after,
+  @media (hover: hover) and (pointer: fine) {
+    .u-link:hover::after {
+      transform: scaleX(1);
+    }
+  }
   .u-link:focus-visible::after {
     transform: scaleX(1);
   }
@@ -103,10 +107,10 @@
     -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.16);
   }
 
-  /* Consistent section vertical padding: 12-16vh */
+  /* Consistent section vertical padding: 80-96px mobile, 12-16vh desktop */
   .sec-pad {
-    padding-top: clamp(4.5rem, 13vh, 9rem);
-    padding-bottom: clamp(4.5rem, 13vh, 9rem);
+    padding-top: clamp(5rem, 12vh, 9rem);
+    padding-bottom: clamp(5rem, 12vh, 9rem);
   }
 
   .tnum {
@@ -129,7 +133,18 @@
       border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
       color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .btn-glass:hover,
+  @media (max-width: 1023px) {
+    .btn-glass {
+      min-height: 44px;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-glass:hover {
+      background-color: rgba(255, 107, 53, 0.12);
+      border-color: rgba(255, 107, 53, 0.65);
+      color: #f4f1ea;
+    }
+  }
   .btn-glass:focus-visible {
     background-color: rgba(255, 107, 53, 0.12);
     border-color: rgba(255, 107, 53, 0.65);
@@ -182,6 +197,10 @@
 @media (max-width: 767px) {
   html {
     font-size: 16px;
+  }
+  /* Lighter mobile grain avoids unnecessary compositing overhead */
+  .film-grain {
+    opacity: 0.025;
   }
 }
 

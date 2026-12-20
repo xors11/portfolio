@@ -75,8 +75,8 @@ export function Milestones() {
 
     const mm = gsap.matchMedia();
 
-    // DESKTOP & TABLET (>= 768px)
-    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+    // DESKTOP (>= 1024px)
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
       // Scene 1: IIT Bombay slow scale 1.08 -> 1
       const s1Img = root.querySelector('[data-s1-img]');
       const s1Wrap = root.querySelector('[data-s1-wrap]');
@@ -240,8 +240,8 @@ export function Milestones() {
       });
     });
 
-    // MOBILE (< 768px): simple fade-up reveal
-    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+    // MOBILE & TABLET (< 1024px): simple fade-up reveal, no parallax
+    mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
       root.querySelectorAll('[data-mob-fade]').forEach((el) => {
         gsap.fromTo(
           el,
@@ -274,7 +274,7 @@ export function Milestones() {
     <section
       id="milestones"
       ref={sectionRef}
-      className="border-t border-line bg-bg px-5 py-[12vh] md:px-10 md:py-[16vh]"
+      className="border-t border-line bg-bg px-5 py-20 lg:px-10 lg:py-[16vh]"
     >
       {/* Header */}
       <div className="mx-auto mb-14 max-w-[1440px] md:mb-20">
@@ -308,10 +308,12 @@ export function Milestones() {
             <img
               data-s1-img
               src={iit.src}
+              srcSet={iit.srcSet}
+              sizes={iit.sizes}
               alt={iit.alt}
               width={iit.width}
               height={iit.height}
-              loading="eager"
+              loading={iit.loading}
               decoding="async"
               className="block h-full w-full [backface-visibility:hidden] will-change-transform"
             />
@@ -321,8 +323,8 @@ export function Milestones() {
         <PhotoCaption item={iit} className="mt-6" />
       </figure>
 
-      {/* Space + single thin line */}
-      <div className="mx-auto my-[12vh] max-w-[1440px] md:my-[20vh]">
+      {/* Space + single thin line (32px on mobile, 20vh on desktop) */}
+      <div className="mx-auto my-8 max-w-[1440px] lg:my-[20vh]">
         <hr className="border-t border-line" />
       </div>
 
@@ -345,10 +347,12 @@ export function Milestones() {
             >
               <img
                 src={ide.src}
+                srcSet={ide.srcSet}
+                sizes={ide.sizes}
                 alt={ide.alt}
                 width={ide.width}
                 height={ide.height}
-                loading="eager"
+                loading={ide.loading}
                 decoding="async"
                 className="block h-full w-full [backface-visibility:hidden] transition-transform duration-[800ms] ease-poster group-hover:scale-[1.03]"
               />
@@ -359,8 +363,8 @@ export function Milestones() {
         <PhotoCaption item={ide} className="md:w-[40%]" />
       </figure>
 
-      {/* Space + single thin line */}
-      <div className="mx-auto my-[12vh] max-w-[1440px] md:my-[20vh]">
+      {/* Space + single thin line (32px on mobile, 20vh on desktop) */}
+      <div className="mx-auto my-8 max-w-[1440px] lg:my-[20vh]">
         <hr className="border-t border-line" />
       </div>
 
@@ -379,10 +383,12 @@ export function Milestones() {
               <img
                 data-s3-img
                 src={samartha.src}
+                srcSet={samartha.srcSet}
+                sizes={samartha.sizes}
                 alt={samartha.alt}
                 width={samartha.width}
                 height={samartha.height}
-                loading="eager"
+                loading={samartha.loading}
                 decoding="async"
                 className="block h-full w-full [backface-visibility:hidden] will-change-transform"
               />
@@ -393,8 +399,8 @@ export function Milestones() {
         <PhotoCaption item={samartha} className="mt-6" alignRight />
       </figure>
 
-      {/* Space + single thin line */}
-      <div className="mx-auto my-[12vh] max-w-[1440px] md:my-[20vh]">
+      {/* Space + single thin line (32px on mobile, 20vh on desktop) */}
+      <div className="mx-auto my-8 max-w-[1440px] lg:my-[20vh]">
         <hr className="border-t border-line" />
       </div>
 
@@ -423,10 +429,12 @@ export function Milestones() {
             >
               <img
                 src={raghu.src}
+                srcSet={raghu.srcSet}
+                sizes={raghu.sizes}
                 alt={raghu.alt}
                 width={raghu.width}
                 height={raghu.height}
-                loading="eager"
+                loading={raghu.loading}
                 decoding="async"
                 className="block h-full w-full [backface-visibility:hidden] transition-transform duration-[800ms] ease-poster group-hover:scale-[1.03]"
               />

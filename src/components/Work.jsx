@@ -13,8 +13,8 @@ export function Work() {
     if (!root) return;
 
     const mm = gsap.matchMedia();
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Clip-path wipe + smooth GPU parallax (static trigger wrapper)
+    // Desktop parallax & wipe (>= 1024px)
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
       root.querySelectorAll('[data-proj-wipe]').forEach((wrap) => {
         const inner = wrap.querySelector('[data-proj-inner]');
         const triggerEl = wrap.parentElement || wrap;
@@ -54,7 +54,6 @@ export function Work() {
         }
       });
 
-      // Giant heading mask reveal
       root.querySelectorAll('[data-work-head]').forEach((el) => {
         gsap.fromTo(
           el,
@@ -66,6 +65,27 @@ export function Work() {
             ease: 'power4.out',
             scrollTrigger: {
               trigger: el.parentElement || el,
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+      });
+    });
+
+    // Mobile & tablet (< 1024px): clean clip-path wipe, no parallax
+    mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+      root.querySelectorAll('[data-proj-wipe]').forEach((wrap) => {
+        gsap.fromTo(
+          wrap,
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.9,
+            ease: 'power4.out',
+            clearProps: 'clipPath',
+            scrollTrigger: {
+              trigger: wrap.parentElement || wrap,
               start: 'top 88%',
               once: true,
             },
@@ -94,6 +114,8 @@ export function Work() {
             <img
               data-proj-inner
               src={project.imagePath}
+              srcSet={project.imageSrcSet}
+              sizes={project.imageSizes}
               alt={project.imageAlt}
               width={project.imageWidth}
               height={project.imageHeight}
@@ -205,7 +227,7 @@ export function Work() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="u-link mt-7 text-sm font-medium text-ink transition-colors hover:text-accent"
+                        className="u-link mt-7 inline-flex min-h-[44px] items-center text-sm font-medium text-ink transition-colors hover:text-accent"
                       >
                         Live Demo ↗
                       </a>
@@ -238,7 +260,7 @@ export function Work() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="u-link mt-7 text-sm font-medium text-ink transition-colors hover:text-accent"
+                        className="u-link mt-7 inline-flex min-h-[44px] items-center text-sm font-medium text-ink transition-colors hover:text-accent"
                       >
                         Live Demo ↗
                       </a>
@@ -268,16 +290,16 @@ export function Work() {
             {moreWork.map((item) => (
               <div
                 key={item.number}
-                className="group grid w-full grid-cols-1 items-baseline gap-2 py-7 transition-transform duration-300 ease-poster hover:translate-x-3 md:grid-cols-12 md:gap-6 md:py-9"
+                className="group grid min-h-[56px] w-full grid-cols-1 items-baseline gap-2 py-6 transition-transform duration-300 ease-poster md:grid-cols-12 md:gap-6 md:py-9 lg:hover:translate-x-3"
               >
-                <span className="font-mono text-xs text-muted transition-colors group-hover:text-accent md:col-span-1">
+                <span className="font-mono text-xs text-muted transition-colors lg:group-hover:text-accent md:col-span-1">
                   {item.number}
                 </span>
-                <h3 className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink transition-colors group-hover:text-accent md:col-span-4 md:text-3xl">
+                <h3 className="font-display text-2xl font-semibold tracking-[-0.03em] text-ink transition-colors lg:group-hover:text-accent md:col-span-4 md:text-3xl">
                   {item.title}
                 </h3>
                 <p className="text-base text-muted md:col-span-6">{item.line}</p>
-                <span className="font-display text-2xl text-muted transition-colors group-hover:text-accent md:col-span-1 md:text-right">
+                <span className="font-display text-xl text-muted transition-colors lg:group-hover:text-accent md:col-span-1 md:text-right md:text-2xl">
                   ↗
                 </span>
               </div>
