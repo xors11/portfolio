@@ -134,8 +134,8 @@ export function Hero({ ready, onExploreWork }) {
       ref={sectionRef}
       className="relative grid min-h-[100svh] items-start overflow-x-clip bg-bg px-5 pb-10 pt-[calc(5rem+1.25rem+env(safe-area-inset-top))] lg:items-center lg:px-10 lg:pb-8 lg:pt-[calc(5rem+2rem)]"
     >
-      {/* Mobile single-column stack / Desktop 1.3fr-1fr asymmetric grid (desktop unchanged) */}
-      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-start gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-0">
+      {/* Mobile single-column stack / Desktop asymmetric 1.08fr-auto grid (tight gap, slight Trilok. overlap) */}
+      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-start gap-10 lg:grid-cols-[1.08fr_auto] lg:items-center lg:gap-0">
         {/* LEFT COLUMN */}
         <div ref={nameWrapRef} className="relative z-20 will-change-transform">
           <p
@@ -145,13 +145,13 @@ export function Hero({ ready, onExploreWork }) {
             Hello, I&apos;m
           </p>
 
-          <h1 className="font-display text-[clamp(3.25rem,18vw,5.25rem)] font-bold leading-[0.88] tracking-[-0.04em] text-ink lg:-mr-24 lg:text-[clamp(3.5rem,min(13vw,22svh),12rem)]">
+          <h1 className="font-display text-[clamp(3.25rem,18vw,5.25rem)] font-bold leading-[0.88] tracking-[-0.04em] text-ink lg:text-[clamp(3.5rem,min(12.2vw,21svh),11.5rem)]">
             <span className="mask-pad block overflow-hidden">
               <span data-hero-line className="block will-change-transform">
                 {site.firstName}
               </span>
             </span>
-            <span className="mask-pad block overflow-hidden">
+            <span className="mask-pad block overflow-hidden lg:pr-8">
               <span data-hero-line className="block will-change-transform">
                 {site.lastName}
               </span>
@@ -213,11 +213,11 @@ export function Hero({ ready, onExploreWork }) {
           </div>
         </div>
 
-        {/* PORTRAIT: Mobile 72vw centered below actions / Desktop right viewport-height capped */}
-        <div className="flex flex-col items-center lg:items-end">
+        {/* PORTRAIT: Mobile 72vw / Desktop 30-34vw (max 560px, 2:3 ratio, capped to viewport height) */}
+        <div className="flex flex-col items-center lg:-ml-16 lg:items-end xl:-ml-20">
           <figure
             ref={photoWrapRef}
-            className="relative z-10 w-[72vw] max-w-[360px] will-change-transform lg:ml-auto lg:w-auto lg:max-w-none lg:justify-self-end"
+            className="relative z-10 w-[72vw] max-w-[360px] will-change-transform lg:w-[min(32vw,560px,calc(78svh*2/3))] lg:max-w-[560px]"
           >
             <div
               ref={photoWipeRef}
@@ -229,7 +229,7 @@ export function Hero({ ready, onExploreWork }) {
                   'linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%)',
               }}
             >
-              <div className="aspect-[2/3] w-full overflow-hidden lg:h-[min(74svh,780px)] lg:w-auto">
+              <div className="aspect-[2/3] w-full overflow-hidden">
                 <img
                   ref={photoImgRef}
                   src={site.portrait.src}

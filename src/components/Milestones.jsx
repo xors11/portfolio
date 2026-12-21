@@ -6,21 +6,37 @@ import { Lightbox } from './Lightbox';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function PhotoCaption({ item, className = '', alignRight = false }) {
+function PhotoCaption({ item, className = '', align = 'left' }) {
   const resultSize = item.resultLarge
-    ? 'text-[clamp(2.75rem,6.4vw,6rem)] leading-[0.96]'
-    : 'text-[clamp(2rem,4.5vw,4rem)] leading-[1]';
+    ? 'text-[clamp(2.25rem,11vw,2.75rem)] leading-[0.98] md:text-[clamp(2.75rem,5.4vw,5.25rem)] md:leading-[0.96]'
+    : 'text-[clamp(1.75rem,7.2vw,2.25rem)] leading-[1.08] md:text-[clamp(2rem,4.5vw,4rem)] md:leading-[1]';
+
+  const parts = item.result.split(' · ');
+  const alignClasses =
+    align === 'center'
+      ? 'flex flex-col items-center text-center'
+      : align === 'right'
+      ? 'md:flex md:flex-col md:items-end md:text-right'
+      : '';
+  const resultJustify =
+    align === 'center'
+      ? 'justify-center'
+      : align === 'right'
+      ? 'md:justify-end'
+      : '';
 
   return (
     <figcaption
       data-caption-block
-      className={`w-full ${alignRight ? 'md:flex md:flex-col md:items-end md:text-right' : ''} ${className}`}
+      className={`w-full min-w-0 ${alignClasses} ${className}`}
     >
       {/* Thin 1px #2A2A2A line drawing in above caption */}
       <div
         data-caption-rule
         aria-hidden="true"
-        className="mb-5 h-px w-full origin-left bg-line will-change-transform"
+        className={`mb-5 h-px w-full bg-line will-change-transform ${
+          align === 'center' ? 'origin-center' : 'origin-left'
+        }`}
       />
 
       {/* 1. Event label: JetBrains Mono 12-13px uppercase */}
@@ -35,9 +51,20 @@ function PhotoCaption({ item, className = '', alignRight = false }) {
       <div className="mask-pad mt-3 overflow-hidden">
         <p
           data-cap-result
-          className={`font-display font-semibold tracking-[-0.03em] text-accent ${resultSize}`}
+          className={`flex flex-wrap items-baseline gap-x-2.5 gap-y-1 font-display font-semibold tracking-[-0.03em] text-accent ${resultJustify} ${resultSize}`}
         >
-          {item.result}
+          {parts.length > 1
+            ? parts.map((part, idx) => (
+                <span key={part} className="inline-flex items-baseline gap-x-2.5">
+                  <span className="max-w-full sm:whitespace-nowrap">{part}</span>
+                  {idx < parts.length - 1 && (
+                    <span aria-hidden="true" className="hidden sm:inline">
+                      ·
+                    </span>
+                  )}
+                </span>
+              ))
+            : item.result}
         </p>
       </div>
 
@@ -274,11 +301,11 @@ export function Milestones() {
     <section
       id="milestones"
       ref={sectionRef}
-      className="border-t border-line bg-bg px-5 py-20 lg:px-10 lg:py-[16vh]"
+      className="border-t border-line bg-bg px-5 py-16 lg:px-10 lg:py-24"
     >
-      {/* Header */}
-      <div className="mx-auto mb-14 max-w-[1440px] md:mb-20">
-        <p className="mb-5 font-mono text-xs uppercase tracking-[0.14em] text-muted">
+      {/* Header (tightened vertical padding by ~30%) */}
+      <div className="mx-auto mb-10 max-w-[1440px] md:mb-12">
+        <p className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-muted">
           {achievementsHeader.index} / {achievementsHeader.label}
         </p>
 
@@ -323,18 +350,18 @@ export function Milestones() {
         <PhotoCaption item={iit} className="mt-6" />
       </figure>
 
-      {/* Space + single thin line (32px on mobile, 20vh on desktop) */}
-      <div className="mx-auto my-8 max-w-[1440px] lg:my-[20vh]">
+      {/* Space + single thin line (32px on mobile, 12vh on desktop) */}
+      <div className="mx-auto my-8 max-w-[1440px] lg:my-[12vh]">
         <hr className="border-t border-line" />
       </div>
 
-      {/* SCENE 2 — IDE Bootcamp: left ~60% (max 1200px), native 3:2, larger "Bootcamp finalist" */}
+      {/* SCENE 2 — IDE Bootcamp: photo ~60% of row width (max 1200px) matching caption weight */}
       <figure
         data-s2-trigger
         data-mob-fade
-        className="mx-auto flex max-w-[1440px] flex-col gap-6 md:flex-row md:items-end md:gap-8"
+        className="mx-auto flex max-w-[1520px] flex-col gap-6 md:flex-row md:items-end md:gap-10"
       >
-        <div className="w-full md:w-[60%] md:max-w-[1200px]">
+        <div className="w-full md:w-[60%] md:max-w-[1200px] md:shrink-0">
           <div
             data-s2-wipe
             className={`w-full overflow-hidden bg-panel [transform:translateZ(0)] ${ide.aspectClass}`}
@@ -360,11 +387,11 @@ export function Milestones() {
           </div>
         </div>
 
-        <PhotoCaption item={ide} className="md:w-[40%]" />
+        <PhotoCaption item={ide} className="md:flex-1" />
       </figure>
 
-      {/* Space + single thin line (32px on mobile, 20vh on desktop) */}
-      <div className="mx-auto my-8 max-w-[1440px] lg:my-[20vh]">
+      {/* Space + single thin line (32px on mobile, 12vh on desktop) */}
+      <div className="mx-auto my-8 max-w-[1440px] lg:my-[12vh]">
         <hr className="border-t border-line" />
       </div>
 
@@ -396,27 +423,31 @@ export function Milestones() {
           </button>
         </div>
 
-        <PhotoCaption item={samartha} className="mt-6" alignRight />
+        <PhotoCaption item={samartha} className="mt-6" align="center" />
       </figure>
 
-      {/* Space + single thin line (32px on mobile, 20vh on desktop) */}
-      <div className="mx-auto my-8 max-w-[1440px] lg:my-[20vh]">
+      {/* Space + single thin line (32px on mobile, 12vh on desktop) */}
+      <div className="mx-auto my-8 max-w-[1440px] lg:my-[12vh]">
         <hr className="border-t border-line" />
       </div>
 
-      {/* SCENE 4 — Raghu: max 720px, offset right with giant "04" left */}
+      {/* SCENE 4 — Raghu: balanced spread with giant "04" + caption left, photo (max 720px) right */}
       <figure
         data-s4-trigger
         data-mob-fade
-        className="mx-auto flex max-w-[1440px] flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12"
+        className="mx-auto flex max-w-[1440px] flex-col-reverse gap-6 md:flex-row md:items-stretch md:justify-between md:gap-12"
       >
-        <div className="hidden md:block">
-          <span className="font-display text-[clamp(6rem,18vw,16rem)] font-bold leading-[0.8] tracking-[-0.05em] text-ink">
-            {raghu.number}
-          </span>
+        <div className="flex flex-col justify-between md:flex-1">
+          <div className="hidden md:block">
+            <span className="block font-display text-[clamp(5rem,11vw,10rem)] font-bold leading-[0.82] tracking-[-0.05em] text-ink">
+              {raghu.number}
+            </span>
+          </div>
+
+          <PhotoCaption item={raghu} className="md:mt-auto" />
         </div>
 
-        <div className="w-full md:ml-auto md:max-w-[720px]">
+        <div className="w-full md:w-[56%] md:max-w-[720px] md:shrink-0">
           <div
             data-s4-wipe
             className={`w-full overflow-hidden bg-panel [transform:translateZ(0)] ${raghu.aspectClass}`}
@@ -440,8 +471,6 @@ export function Milestones() {
               />
             </button>
           </div>
-
-          <PhotoCaption item={raghu} className="mt-6" />
         </div>
       </figure>
 

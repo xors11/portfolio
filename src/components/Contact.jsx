@@ -53,7 +53,7 @@ export function Contact() {
           <button
             type="button"
             onClick={handleCopy}
-            className="u-link inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-[0.12em] text-muted transition-colors lg:hover:text-accent"
+            className="inline-flex min-h-[44px] items-center border border-ink/40 px-4 font-mono text-xs uppercase tracking-[0.12em] text-ink transition-colors hover:border-accent hover:text-accent"
           >
             {copied ? 'Copied' : 'Copy email'}
           </button>

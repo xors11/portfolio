@@ -21,7 +21,7 @@ export function Footer({ onTop }) {
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="u-link inline-flex min-h-[44px] items-center transition-colors lg:hover:text-accent"
+              className="u-link hidden min-h-[44px] items-center transition-colors md:inline-flex lg:hover:text-accent"
             >
               {social.label}
             </a>

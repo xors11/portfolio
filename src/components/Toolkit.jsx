@@ -58,13 +58,16 @@ export function Toolkit() {
   const repeated = [...marqueeTools, ...marqueeTools];
 
   return (
-    <section id="toolkit" className="sec-pad border-t border-line bg-bg overflow-x-clip">
+    <section
+      id="toolkit"
+      className="border-t border-line bg-bg pb-24 pt-14 overflow-x-clip lg:pb-28 lg:pt-20"
+    >
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <div className="mb-8 font-mono text-xs uppercase tracking-[0.14em] text-muted">
+        <div className="mb-5 font-mono text-xs uppercase tracking-[0.14em] text-muted">
           <span className="text-accent">06</span> / Toolkit
         </div>
 
-        <h2 className="mb-14 font-display text-section font-bold text-ink md:mb-20">
+        <h2 className="mb-10 font-display text-section font-bold text-ink md:mb-12">
           My toolkit.
         </h2>
 
