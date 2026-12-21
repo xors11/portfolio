@@ -1,15 +1,12 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { featuredProjects, moreWork } from '../data/projects';
-import { Lightbox } from './Lightbox';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function Work() {
   const sectionRef = useRef(null);
-  const triggerRef = useRef(null);
-  const [lightboxIdx, setLightboxIdx] = useState(null);
 
   useLayoutEffect(() => {
     const root = sectionRef.current;
@@ -100,63 +97,34 @@ export function Work() {
     return () => mm.revert();
   }, []);
 
-  const renderVisual = (project, index) => {
+  const renderVisual = (project) => {
     if (project.imagePath) {
-      const mobileAspect = project.mobileAspectClass || project.aspectClass || 'aspect-[16/9]';
-      const desktopAspect = project.aspectClass || 'aspect-[16/9]';
-
       return (
-        <>
-          {/* Mobile (< 768px): tighter art-directed crop; tapping opens full uncropped screenshot in Lightbox */}
-          <button
-            type="button"
-            data-proj-wipe
-            onClick={(e) => {
-              triggerRef.current = e.currentTarget;
-              setLightboxIdx(index);
-            }}
-            aria-label={`Expand full ${project.title} screenshot`}
-            className={`relative block w-full overflow-hidden border border-line bg-panel text-left [transform:translateZ(0)] md:hidden ${mobileAspect}`}
-          >
-            <picture>
-              <source media="(max-width: 767px)" srcSet={project.mobileImagePath || project.imagePath} />
-              <img
-                src={project.mobileImagePath || project.imagePath}
-                alt={project.imageAlt}
-                width={project.imageWidth}
-                height={project.imageHeight}
-                loading="lazy"
-                decoding="async"
-                className="block h-full w-full object-contain"
-              />
-            </picture>
-          </button>
-
-          {/* Desktop (>= 768px): full uncropped screenshot linking directly to live app (unchanged) */}
-          <a
-            data-proj-wipe
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open live ${project.title} application`}
-            className={`group relative hidden w-full overflow-hidden border border-line bg-panel [transform:translateZ(0)] md:block ${desktopAspect}`}
-          >
-            <div className="h-full w-full transition-transform duration-700 ease-poster group-hover:scale-[1.04]">
-              <img
-                data-proj-inner
-                src={project.imagePath}
-                srcSet={project.imageSrcSet}
-                sizes={project.imageSizes}
-                alt={project.imageAlt}
-                width={project.imageWidth}
-                height={project.imageHeight}
-                loading="lazy"
-                decoding="async"
-                className="block h-full w-full object-contain [backface-visibility:hidden] will-change-transform"
-              />
-            </div>
-          </a>
-        </>
+        <a
+          data-proj-wipe
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open live ${project.title} application`}
+          className={`group relative block w-full overflow-hidden border border-line bg-panel [transform:translateZ(0)] ${
+            project.aspectClass || 'aspect-[16/9]'
+          }`}
+        >
+          <div className="h-full w-full transition-transform duration-700 ease-poster group-hover:scale-[1.04]">
+            <img
+              data-proj-inner
+              src={project.imagePath}
+              srcSet={project.imageSrcSet}
+              sizes={project.imageSizes}
+              alt={project.imageAlt}
+              width={project.imageWidth}
+              height={project.imageHeight}
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-full object-contain [backface-visibility:hidden] will-change-transform"
+            />
+          </div>
+        </a>
       );
     }
 
@@ -215,7 +183,7 @@ export function Work() {
 
       {/* Featured full-viewport spreads */}
       <div className="mt-5">
-        {featuredProjects.map((project, idx) => {
+        {featuredProjects.map((project) => {
           const isMirrored = project.align === 'left';
 
           return (
@@ -224,14 +192,14 @@ export function Work() {
               className="relative border-t border-line px-5 py-14 md:px-10 lg:py-20"
             >
               <div className="relative z-10 mx-auto w-full max-w-[1440px]">
-                {/* Decorative numeral: clean 4rem above title on mobile, open corner above screenshot on desktop */}
+                {/* Giant outlined numeral placed cleanly in open space above the screenshot — never behind text */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none mb-3 flex select-none justify-start md:mb-2 lg:mb-[-2.5rem] ${
-                    isMirrored ? 'md:justify-start' : 'md:justify-end'
+                  className={`pointer-events-none mb-2 flex select-none lg:mb-[-2.5rem] ${
+                    isMirrored ? 'justify-start' : 'justify-end'
                   }`}
                 >
-                  <span className="outline-num font-display text-[4rem] font-bold leading-[0.82] md:text-[clamp(5.5rem,14vw,14rem)]">
+                  <span className="outline-num font-display text-[clamp(5.5rem,14vw,14rem)] font-bold leading-[0.82]">
                     {project.number}
                   </span>
                 </div>
@@ -267,7 +235,7 @@ export function Work() {
                       </a>
                     </div>
 
-                    <div className="lg:col-span-8">{renderVisual(project, idx)}</div>
+                    <div className="lg:col-span-8">{renderVisual(project)}</div>
                   </div>
                 ) : (
                   /* Ocean Blue: Mirrored — Full uncropped screenshot LEFT (no edge crop) · Text RIGHT */
@@ -301,7 +269,7 @@ export function Work() {
                     </div>
 
                     <div className="order-1 lg:order-1 lg:col-span-8">
-                      {renderVisual(project, idx)}
+                      {renderVisual(project)}
                     </div>
                   </div>
                 )}
@@ -340,22 +308,6 @@ export function Work() {
           </div>
         </div>
       </div>
-      <Lightbox
-        items={featuredProjects.map((p) => ({
-          id: p.id,
-          src: p.imagePath,
-          alt: p.imageAlt,
-          title: p.title,
-          captionText: p.note,
-          result: p.liveHost,
-          width: p.imageWidth,
-          height: p.imageHeight,
-        }))}
-        activeIndex={lightboxIdx}
-        onClose={() => setLightboxIdx(null)}
-        onChangeIndex={setLightboxIdx}
-        returnFocusRef={triggerRef}
-      />
     </section>
   );
 }

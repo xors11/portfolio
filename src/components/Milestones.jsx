@@ -6,37 +6,21 @@ import { Lightbox } from './Lightbox';
 
 gsap.registerPlugin(ScrollTrigger);
 
-function PhotoCaption({ item, className = '', align = 'left' }) {
+function PhotoCaption({ item, className = '', alignRight = false }) {
   const resultSize = item.resultLarge
-    ? 'text-[clamp(2.25rem,11vw,2.75rem)] leading-[0.98] md:text-[clamp(2.75rem,5.4vw,5.25rem)] md:leading-[0.96]'
-    : 'text-[clamp(1.75rem,7.2vw,2.25rem)] leading-[1.08] md:text-[clamp(2rem,4.5vw,4rem)] md:leading-[1]';
-
-  const parts = item.result.split(' · ');
-  const alignClasses =
-    align === 'center'
-      ? 'flex flex-col items-center text-center'
-      : align === 'right'
-      ? 'md:flex md:flex-col md:items-end md:text-right'
-      : '';
-  const resultJustify =
-    align === 'center'
-      ? 'justify-center'
-      : align === 'right'
-      ? 'md:justify-end'
-      : '';
+    ? 'text-[clamp(2.75rem,6.4vw,6rem)] leading-[0.96]'
+    : 'text-[clamp(2rem,4.5vw,4rem)] leading-[1]';
 
   return (
     <figcaption
       data-caption-block
-      className={`w-full min-w-0 ${alignClasses} ${className}`}
+      className={`w-full ${alignRight ? 'md:flex md:flex-col md:items-end md:text-right' : ''} ${className}`}
     >
       {/* Thin 1px #2A2A2A line drawing in above caption */}
       <div
         data-caption-rule
         aria-hidden="true"
-        className={`mb-5 h-px w-full bg-line will-change-transform ${
-          align === 'center' ? 'origin-center' : 'origin-left'
-        }`}
+        className="mb-5 h-px w-full origin-left bg-line will-change-transform"
       />
 
       {/* 1. Event label: JetBrains Mono 12-13px uppercase */}
@@ -51,20 +35,9 @@ function PhotoCaption({ item, className = '', align = 'left' }) {
       <div className="mask-pad mt-3 overflow-hidden">
         <p
           data-cap-result
-          className={`flex flex-wrap items-baseline gap-x-2.5 gap-y-1 font-display font-semibold tracking-[-0.03em] text-accent ${resultJustify} ${resultSize}`}
+          className={`font-display font-semibold tracking-[-0.03em] text-accent ${resultSize}`}
         >
-          {parts.length > 1
-            ? parts.map((part, idx) => (
-                <span key={part} className="inline-flex items-baseline gap-x-2.5">
-                  <span className="max-w-full sm:whitespace-nowrap">{part}</span>
-                  {idx < parts.length - 1 && (
-                    <span aria-hidden="true" className="hidden sm:inline">
-                      ·
-                    </span>
-                  )}
-                </span>
-              ))
-            : item.result}
+          {item.result}
         </p>
       </div>
 
@@ -423,7 +396,7 @@ export function Milestones() {
           </button>
         </div>
 
-        <PhotoCaption item={samartha} className="mt-6" align="center" />
+        <PhotoCaption item={samartha} className="mt-6" alignRight />
       </figure>
 
       {/* Space + single thin line (32px on mobile, 12vh on desktop) */}

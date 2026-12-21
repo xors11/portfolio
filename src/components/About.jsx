@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { site } from '../data/site';
@@ -40,51 +40,38 @@ export function About() {
     return () => mm.revert();
   }, []);
 
-  // Huge counting stats on scroll entry — always lands on exact final target (e.g. ₹15,000)
-  useLayoutEffect(() => {
+  // Huge counting stats on scroll entry
+  useEffect(() => {
     const wrap = statsRef.current;
     if (!wrap) return;
 
-    const nums = Array.from(wrap.querySelectorAll('[data-stat-num]'));
-    const formatVal = (el, val) => {
-      const prefix = el.dataset.prefix || '';
-      const suffix = el.dataset.suffix || '';
-      return `${prefix}${Math.round(val).toLocaleString('en-IN')}${suffix}`;
-    };
-
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const nums = wrap.querySelectorAll('[data-stat-num]');
       nums.forEach((el) => {
         const target = Number(el.dataset.target);
+        const prefix = el.dataset.prefix || '';
+        const suffix = el.dataset.suffix || '';
         const proxy = { v: 0 };
 
-        el.textContent = formatVal(el, 0);
+        el.textContent = `${prefix}0${suffix}`;
         gsap.to(proxy, {
           v: target,
-          duration: 1.15,
+          duration: 1.35,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: wrap,
-            start: 'top 95%',
+            trigger: el,
+            start: 'top 90%',
             once: true,
           },
           onUpdate: () => {
-            el.textContent = formatVal(el, proxy.v);
-          },
-          onComplete: () => {
-            el.textContent = formatVal(el, target);
+            el.textContent = `${prefix}${Math.round(proxy.v).toLocaleString('en-IN')}${suffix}`;
           },
         });
       });
     });
 
-    // Guarantee exact value if animation is skipped or reverted
-    return () => {
-      mm.revert();
-      nums.forEach((el) => {
-        el.textContent = formatVal(el, Number(el.dataset.target));
-      });
-    };
+    return () => mm.revert();
   }, []);
 
   return (
