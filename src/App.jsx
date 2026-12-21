@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLenis } from './hooks/useLenis';
 import { useActiveSection } from './hooks/useActiveSection';
@@ -25,6 +25,19 @@ export default function App() {
   const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
     requestAnimationFrame(() => ScrollTrigger.refresh());
+  }, []);
+
+  // Prevent mobile URL-bar show/hide from resetting scroll triggers, and refresh once fonts/assets settle
+  useEffect(() => {
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener('load', refresh);
+    document.fonts?.ready?.then(refresh).catch(() => {});
+
+    return () => {
+      window.removeEventListener('load', refresh);
+    };
   }, []);
 
   const handleNavigate = useCallback(

@@ -162,7 +162,7 @@ export function Milestones() {
         );
       }
 
-      // Section header mask reveal
+      // Section header mask reveal (desktop)
       root.querySelectorAll('[data-head-mask]').forEach((el) => {
         gsap.fromTo(
           el,
@@ -240,17 +240,35 @@ export function Milestones() {
       });
     });
 
-    // MOBILE & TABLET (< 1024px): simple fade-up reveal, no parallax
+    // MOBILE & TABLET (< 1024px): crisp heading mask + caption text choreography + photo fade-ups (no parallax)
     mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+      root.querySelectorAll('[data-head-mask]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { yPercent: 108, force3D: true },
+          {
+            yPercent: 0,
+            force3D: true,
+            duration: 0.85,
+            ease: 'power4.out',
+            scrollTrigger: {
+              trigger: el.parentElement || el,
+              start: 'top 92%',
+              once: true,
+            },
+          }
+        );
+      });
+
       root.querySelectorAll('[data-mob-fade]').forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 20, force3D: true },
+          { opacity: 0, y: 24, force3D: true },
           {
             opacity: 1,
             y: 0,
             force3D: true,
-            duration: 0.7,
+            duration: 0.72,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: el,
@@ -259,6 +277,28 @@ export function Milestones() {
             },
           }
         );
+      });
+
+      root.querySelectorAll('[data-caption-block]').forEach((block) => {
+        const rule = block.querySelector('[data-caption-rule]');
+        const label = block.querySelector('[data-cap-label]');
+        const result = block.querySelector('[data-cap-result]');
+        const headline = block.querySelector('[data-cap-headline]');
+        const desc = block.querySelector('[data-cap-desc]');
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: block,
+            start: 'top 92%',
+            once: true,
+          },
+        });
+
+        if (rule) tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: 'power3.out' }, 0);
+        if (label) tl.fromTo(label, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.05);
+        if (result) tl.fromTo(result, { yPercent: 108, opacity: 0, force3D: true }, { yPercent: 0, opacity: 1, force3D: true, duration: 0.72, ease: 'power4.out' }, 0.14);
+        if (headline) tl.fromTo(headline, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 0.28);
+        if (desc) tl.fromTo(desc, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.36);
       });
     });
 

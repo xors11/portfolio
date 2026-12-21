@@ -53,7 +53,10 @@ export function Work() {
           );
         }
       });
+    });
 
+    // All viewports: heading mask reveal + staggered text reveals
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
       root.querySelectorAll('[data-work-head]').forEach((el) => {
         gsap.fromTo(
           el,
@@ -61,11 +64,52 @@ export function Work() {
           {
             yPercent: 0,
             force3D: true,
-            duration: 1.1,
+            duration: 1.0,
             ease: 'power4.out',
             scrollTrigger: {
               trigger: el.parentElement || el,
+              start: 'top 90%',
+              once: true,
+            },
+          }
+        );
+      });
+
+      root.querySelectorAll('[data-work-text]').forEach((block) => {
+        const items = block.children.length > 0 ? Array.from(block.children) : [block];
+        gsap.fromTo(
+          items,
+          { opacity: 0, y: 22, force3D: true },
+          {
+            opacity: 1,
+            y: 0,
+            force3D: true,
+            duration: 0.72,
+            stagger: 0.06,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: block,
               start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+      });
+
+      root.querySelectorAll('[data-more-row]').forEach((row, idx) => {
+        gsap.fromTo(
+          row,
+          { opacity: 0, y: 20, force3D: true },
+          {
+            opacity: 1,
+            y: 0,
+            force3D: true,
+            duration: 0.65,
+            delay: (idx % 4) * 0.04,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: row,
+              start: 'top 92%',
               once: true,
             },
           }
@@ -207,7 +251,7 @@ export function Work() {
                 {!isMirrored ? (
                   /* Fitzer: Text LEFT · Full uncropped screenshot RIGHT */
                   <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
-                    <div className="lg:col-span-4">
+                    <div data-work-text className="lg:col-span-4">
                       <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
                         {project.category}
                       </p>
@@ -240,7 +284,7 @@ export function Work() {
                 ) : (
                   /* Ocean Blue: Mirrored — Full uncropped screenshot LEFT (no edge crop) · Text RIGHT */
                   <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
-                    <div className="order-2 lg:order-2 lg:col-span-4 lg:pl-4">
+                    <div data-work-text className="order-2 lg:order-2 lg:col-span-4 lg:pl-4">
                       <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
                         {project.category}
                       </p>
@@ -291,6 +335,7 @@ export function Work() {
             {moreWork.map((item) => (
               <div
                 key={item.number}
+                data-more-row
                 className="group grid min-h-[56px] w-full grid-cols-1 items-baseline gap-2 py-6 transition-transform duration-300 ease-poster md:grid-cols-12 md:gap-6 md:py-9 lg:hover:translate-x-3"
               >
                 <span className="font-mono text-xs text-muted transition-colors lg:group-hover:text-accent md:col-span-1">
