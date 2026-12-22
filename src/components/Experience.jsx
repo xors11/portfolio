@@ -107,9 +107,44 @@ export function Experience() {
               }`}
             >
               <div data-exp-anim className={exp.photo ? 'md:col-span-5' : 'md:col-span-6'}>
-                <h3 className="font-display text-[clamp(2rem,8.5vw,3rem)] font-bold leading-[0.96] tracking-[-0.04em] text-ink lg:text-[clamp(2.25rem,5vw,4.5rem)] lg:leading-[0.94]">
-                  {exp.company}
-                </h3>
+                {exp.id === 'symbiosys' ? (
+                  <h3
+                    aria-label="Symbiosys Technologies"
+                    className="inline-flex flex-col items-start select-none"
+                  >
+                    {/* Four crisp Symbiosys chevrons aligned over the right half of SYMBIOSYS */}
+                    <span
+                      aria-hidden="true"
+                      className="mb-1.5 flex w-full justify-end gap-[0.14em] pr-[0.15em]"
+                    >
+                      {['#F43905', '#FBAE04', '#81B206', '#0491EE'].map((color) => (
+                        <svg
+                          key={color}
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke={color}
+                          strokeWidth="3.2"
+                          strokeLinecap="square"
+                          strokeLinejoin="miter"
+                          className="h-[clamp(1.2rem,2.4vw,2rem)] w-[clamp(1.2rem,2.4vw,2rem)]"
+                        >
+                          <polyline points="6 4 18 12 6 20" />
+                        </svg>
+                      ))}
+                    </span>
+
+                    <span className="block font-display text-[clamp(2.35rem,7.8vw,3.4rem)] font-medium uppercase leading-[0.88] tracking-[0.015em] text-[#4792B4] lg:text-[clamp(2.5rem,4.7vw,4.25rem)]">
+                      Symbiosys
+                    </span>
+                    <span className="mt-1 block font-display text-[clamp(1.75rem,5.7vw,2.5rem)] font-medium uppercase leading-[0.9] tracking-[0.02em] text-[#4792B4] lg:text-[clamp(1.85rem,3.48vw,3.15rem)]">
+                      Technologies
+                    </span>
+                  </h3>
+                ) : (
+                  <h3 className="font-display text-[clamp(2rem,8.5vw,3rem)] font-bold leading-[0.96] tracking-[-0.04em] text-ink lg:text-[clamp(2.25rem,5vw,4.5rem)] lg:leading-[0.94]">
+                    {exp.company}
+                  </h3>
+                )}
                 <p className="mt-3 font-mono text-xs uppercase leading-relaxed tracking-[0.1em] text-muted md:mt-4">
                   {exp.meta}
                 </p>
@@ -125,7 +160,7 @@ export function Experience() {
                 <figure className="md:col-span-3">
                   <div
                     data-exp-photo
-                    className="w-full max-w-[60vw] overflow-hidden bg-panel sm:max-w-[280px] md:ml-auto"
+                    className="mx-auto w-full max-w-[60vw] overflow-hidden bg-panel sm:max-w-[280px] md:ml-auto md:mr-0"
                   >
                     <button
                       ref={triggerRef}
@@ -147,7 +182,7 @@ export function Experience() {
                   </div>
                   <figcaption
                     data-exp-anim
-                    className="mt-3 max-w-[60vw] font-mono text-xs text-muted sm:max-w-[280px] md:ml-auto"
+                    className="mx-auto mt-3 max-w-[60vw] text-center font-mono text-xs text-muted sm:max-w-[280px] md:ml-auto md:mr-0 md:text-left"
                   >
                     {exp.company}
                   </figcaption>
