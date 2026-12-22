@@ -35,7 +35,7 @@ export const site = {
     { id: 'about', label: 'About' },
     { id: 'work', label: 'Work' },
     { id: 'experience', label: 'Career' },
-    { id: 'milestones', label: 'Photos' },
+    { id: 'milestones', label: 'Milestones' },
     { id: 'contact', label: 'Contact' },
   ],
 

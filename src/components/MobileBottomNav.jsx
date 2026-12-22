@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { site } from '../data/site';
 
 const OBSERVED_IDS = ['hero', 'about', 'work', 'milestones', 'experience', 'toolkit', 'contact'];
@@ -7,6 +7,9 @@ export function MobileBottomNav({ menuOpen = false }) {
   const [pastHero, setPastHero] = useState(false);
   const [activeId, setActiveId] = useState('');
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [indicator, setIndicator] = useState({ x: 0, width: 0 });
+  const linkRefs = useRef({});
+  const rowRef = useRef(null);
 
   // Sync with Lightbox open/close events anywhere on the page
   useEffect(() => {
@@ -68,6 +71,19 @@ export function MobileBottomNav({ menuOpen = false }) {
   const activeIndex = site.mobileNav.findIndex((item) => item.id === activeId);
   const hasActive = activeIndex !== -1;
 
+  // Measure active link so the 2px orange bar aligns accurately under variable-width labels (e.g. Milestones)
+  useLayoutEffect(() => {
+    const update = () => {
+      const el = activeId ? linkRefs.current[activeId] : null;
+      if (!el) return;
+      setIndicator({ x: el.offsetLeft, width: el.offsetWidth });
+    };
+
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [activeId, isVisible]);
+
   const handleTap = (e, id) => {
     e.preventDefault();
     const target = document.getElementById(id);
@@ -98,17 +114,16 @@ export function MobileBottomNav({ menuOpen = false }) {
         isVisible ? 'translate-y-0' : 'translate-y-full pointer-events-none'
       }`}
     >
-      <div className="relative grid h-[56px] w-full grid-cols-5">
-        {/* Sliding 2px orange active indicator along the top edge (transform only) */}
+      <div ref={rowRef} className="relative flex h-[56px] w-full items-stretch justify-between px-1">
+        {/* Sliding 2px orange active indicator along the top edge */}
         <span
           aria-hidden="true"
           style={{
-            transform: hasActive
-              ? `translate3d(${activeIndex * 100}%, 0, 0)`
-              : 'translate3d(0, 0, 0)',
+            width: `${indicator.width}px`,
+            transform: `translate3d(${indicator.x}px, 0, 0)`,
           }}
-          className={`pointer-events-none absolute left-0 top-[-1px] h-[2px] w-1/5 bg-accent transition-transform duration-300 ease-poster motion-reduce:transition-none ${
-            hasActive ? 'opacity-100' : 'opacity-0'
+          className={`pointer-events-none absolute left-0 top-[-1px] h-[2px] bg-accent transition-transform duration-300 ease-poster motion-reduce:transition-none ${
+            hasActive && indicator.width > 0 ? 'opacity-100' : 'opacity-0'
           }`}
         />
 
@@ -117,11 +132,14 @@ export function MobileBottomNav({ menuOpen = false }) {
           return (
             <a
               key={item.id}
+              ref={(node) => {
+                if (node) linkRefs.current[item.id] = node;
+              }}
               href={`#${item.id}`}
               aria-current={isActive ? 'true' : undefined}
               tabIndex={isVisible ? 0 : -1}
               onClick={(e) => handleTap(e, item.id)}
-              className={`flex h-full min-h-[44px] w-full items-center justify-center whitespace-nowrap font-mono text-[12px] uppercase tracking-[0.06em] transition-colors active:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
+              className={`flex h-full min-h-[44px] items-center justify-center whitespace-nowrap px-2 font-mono text-[11px] uppercase tracking-[0.04em] transition-colors min-[390px]:text-[12px] min-[390px]:tracking-[0.06em] active:text-ink focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent ${
                 isActive ? 'text-ink' : 'text-muted'
               }`}
             >
