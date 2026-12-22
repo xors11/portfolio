@@ -12,6 +12,7 @@ export function Lightbox({ items, activeIndex, onClose, onChangeIndex, returnFoc
   useEffect(() => {
     if (!isOpen) return;
 
+    window.dispatchEvent(new CustomEvent('lightboxchange', { detail: true }));
     const triggerEl = returnFocusRef?.current || document.activeElement;
     const scrollY = window.scrollY;
     const htmlStyle = document.documentElement.style;
@@ -83,6 +84,7 @@ export function Lightbox({ items, activeIndex, onClose, onChangeIndex, returnFoc
     return () => {
       document.removeEventListener('touchmove', blockTouchMove);
       window.removeEventListener('keydown', onKeyDown);
+      window.dispatchEvent(new CustomEvent('lightboxchange', { detail: false }));
 
       htmlStyle.overflow = prevHtmlOverflow;
       htmlStyle.overscrollBehavior = prevHtmlOverscroll;

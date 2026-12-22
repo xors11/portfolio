@@ -12,12 +12,4 @@ export const experiences = [
       height: 1280,
     },
   },
-  {
-    id: 'future-interns',
-    company: 'Future Interns',
-    meta: 'Machine Learning Intern · March 2026 – April 2026 · Remote',
-    description:
-      'Completed three end-to-end machine learning projects: an AI resume screening system, a support ticket classifier (~86% accuracy, Streamlit), and a 3M+ row sales forecasting pipeline achieving R² 0.981.',
-    photo: null,
-  },
 ];

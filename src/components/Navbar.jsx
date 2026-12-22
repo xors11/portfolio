@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { site } from '../data/site';
 
-export function Navbar({ activeSection, onNavigate }) {
+export function Navbar({ activeSection, onNavigate, onMenuOpenChange }) {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const lastY = useRef(0);
@@ -30,6 +30,7 @@ export function Navbar({ activeSection, onNavigate }) {
 
   // Mobile overlay animation + focus trap + Escape close + body scroll lock
   useEffect(() => {
+    onMenuOpenChange?.(menuOpen);
     const overlay = overlayRef.current;
     if (!overlay) return;
 
@@ -96,7 +97,7 @@ export function Navbar({ activeSection, onNavigate }) {
       ease: 'power2.in',
       onComplete: () => gsap.set(overlay, { pointerEvents: 'none' }),
     });
-  }, [menuOpen]);
+  }, [menuOpen, onMenuOpenChange]);
 
   const handleLink = (id) => {
     setMenuOpen(false);

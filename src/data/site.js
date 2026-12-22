@@ -31,6 +31,14 @@ export const site = {
     { id: 'contact', label: 'Contact' },
   ],
 
+  mobileNav: [
+    { id: 'about', label: 'About' },
+    { id: 'work', label: 'Work' },
+    { id: 'experience', label: 'Career' },
+    { id: 'milestones', label: 'Photos' },
+    { id: 'contact', label: 'Contact' },
+  ],
+
   socials: [
     {
       label: 'LinkedIn',

@@ -5,6 +5,7 @@ import { useActiveSection } from './hooks/useActiveSection';
 import { IntroLoader } from './components/IntroLoader';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Work } from './components/Work';
@@ -19,6 +20,7 @@ const SECTIONS = ['hero', 'about', 'work', 'milestones', 'experience', 'toolkit'
 export default function App() {
   const { scrollTo } = useLenis();
   const [introDone, setIntroDone] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const activeRaw = useActiveSection(SECTIONS);
   const activeSection = activeRaw === 'hero' ? '' : activeRaw === 'toolkit' ? 'experience' : activeRaw;
 
@@ -52,7 +54,7 @@ export default function App() {
   );
 
   return (
-    <div className="relative min-h-screen bg-bg text-ink">
+    <div className="relative min-h-screen bg-bg pb-[calc(56px+env(safe-area-inset-bottom))] text-ink md:pb-0">
       {/* Faint 4% SVG film grain */}
       <div aria-hidden="true" className="film-grain" />
 
@@ -62,7 +64,11 @@ export default function App() {
       {/* 1.8s intro counter 000 -> 100 wipe */}
       <IntroLoader onComplete={handleIntroComplete} />
 
-      <Navbar activeSection={activeSection} onNavigate={handleNavigate} />
+      <Navbar
+        activeSection={activeSection}
+        onNavigate={handleNavigate}
+        onMenuOpenChange={setMenuOpen}
+      />
 
       <main>
         <Hero ready={introDone} onExploreWork={() => handleNavigate('work')} />
@@ -75,6 +81,9 @@ export default function App() {
       </main>
 
       <Footer onTop={() => scrollTo(0)} />
+
+      {/* Mobile-only fixed bottom section navigation (<= 767px) */}
+      <MobileBottomNav menuOpen={menuOpen} />
     </div>
   );
 }
